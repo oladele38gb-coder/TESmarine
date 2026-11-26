@@ -4,10 +4,8 @@ import Link from "next/link";
 import { ApproachDiagram } from "@/components/about/ApproachDiagram";
 import { CtaBand } from "@/components/home/CtaBand";
 import { approach, milestones, story, values } from "@/content/about";
-import { totalLtiFreeManHours } from "@/content/compliance";
 import { fleet } from "@/content/fleet";
-import { projects } from "@/content/projects";
-import { certifications, company } from "@/content/site";
+import { company } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -16,17 +14,19 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  // Different facts from the homepage strip, all read from the vessel spec sheets in fleet.ts.
+  const spec = (label: string) =>
+    fleet.map((v) => ({ v, value: v.specs.flatMap((g) => g.rows).find((r) => r.label === label)?.value ?? "" }));
+  const firstNumber = (s: string) => parseFloat(s.match(/\d+(\.\d+)?/)?.[0] ?? "0");
+  const berths = spec("Accommodation").reduce((sum, { value }) => sum + firstNumber(value), 0);
+  const deckArea = spec("Clear deck area").reduce((sum, { value }) => sum + firstNumber(value), 0);
+  const crane = spec("Deck crane").reduce((best, c) => (firstNumber(c.value) > firstNumber(best.value) ? c : best));
+
   const figures = [
-    { value: "2013", label: "Supporting Chevron Nigeria since" },
-    { value: String(fleet.length), label: "Owned, Nigerian-flagged vessels" },
-    {
-      value: String(projects.length),
-      label: `Projects for ${new Set(projects.map((p) => p.client)).size} clients`,
-    },
-    {
-      value: `${Math.floor(totalLtiFreeManHours / 1000)}k+`,
-      label: "Man-hours without a lost-time injury, 2023–25",
-    },
+    { value: String(berths), label: `Berths offshore across our ${fleet.length} vessels` },
+    { value: `${deckArea} m²`, label: "Clear working deck across the fleet" },
+    { value: `${firstNumber(crane.value)} t`, label: `Largest deck crane, on ${crane.v.name}` },
+    { value: "5 t", label: "Diver launch and recovery system on every vessel" },
   ];
 
   return (
@@ -155,32 +155,6 @@ export default function Page() {
               Read our full HSE commitment
             </Link>
           </p>
-        </div>
-      </section>
-
-      {/* Credentials strip */}
-      <section aria-labelledby="creds-heading" className="border-t border-line bg-mist py-12 md:py-16">
-        <div className="container-site flex flex-wrap items-center justify-between gap-8">
-          <h2 id="creds-heading" className="font-display text-2xl text-ink">
-            Certified and permitted
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {certifications.map((c) => (
-              <li
-                key={c.name}
-                className="border border-line bg-white px-3 py-1.5 text-[13px] text-ink"
-                title={c.detail}
-              >
-                {c.short}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/hse"
-            className="inline-flex min-h-11 items-center font-display text-sm font-medium tracking-[0.06em] text-blue uppercase no-underline hover:text-indigo"
-          >
-            Certificates and permits →
-          </Link>
         </div>
       </section>
 

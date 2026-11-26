@@ -18,20 +18,20 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,24,63,0.92)_0%,rgba(20,24,63,0.72)_45%,rgba(20,24,63,0.2)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(0deg,rgba(20,24,63,0.85)_0%,rgba(20,24,63,0.45)_50%,rgba(20,24,63,0.25)_100%),linear-gradient(90deg,rgba(20,24,63,0.75)_0%,rgba(20,24,63,0.45)_55%,rgba(20,24,63,0.1)_100%)] lg:bg-[linear-gradient(0deg,rgba(20,24,63,0.85)_0%,rgba(20,24,63,0.35)_35%,rgba(20,24,63,0)_65%),linear-gradient(90deg,rgba(20,24,63,0.75)_0%,rgba(20,24,63,0.4)_40%,rgba(20,24,63,0)_62%)]"
       />
-      <div className="container-site relative pt-12 pb-28 md:pt-28 md:pb-40 lg:pt-32 lg:pb-44">
+      <div className="container-site relative [text-shadow:0_1px_16px_rgba(20,24,63,0.5)] pt-12 pb-28 md:pt-28 md:pb-40 lg:pt-32 lg:pb-44">
         <p className="eyebrow mb-4 text-[11px] text-aqua sm:mb-6 sm:text-[13px]">
           Time charter · Diving support · Technical support
         </p>
-        <h1 className="max-w-[820px] font-display text-[34px] leading-[1.08] font-light tracking-[-0.01em] text-white sm:text-[56px] lg:text-[68px]">
+        <h1 className="max-w-[820px] lg:max-w-[700px] font-display text-[34px] leading-[1.08] font-light tracking-[-0.01em] text-white sm:text-[56px] lg:text-[68px]">
           Vessels, divers and rope access crews for Nigeria’s offshore energy sector
         </h1>
-        <p className="mt-5 max-w-[600px] text-base text-[#DCEBF3] sm:mt-7 sm:text-[19px]">
-          A marine and offshore services company whose team has supported Chevron Nigeria since 2013. ISO 9001:2015
-          certified, permitted by NUPRC and NMDPRA, and an IRATA member.
+        <p className="mt-5 max-w-[600px] lg:max-w-[520px] text-base text-[#DCEBF3] sm:mt-7 sm:text-[19px]">
+          Our own vessels, our own dive teams and our own rope access crews: one contractor, accountable for the whole
+          job offshore.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
+        <div className="mt-8 flex flex-col gap-3 [text-shadow:none] sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
           <ButtonLink href="/contact" className="w-full justify-center sm:w-auto">
             Request a service
           </ButtonLink>

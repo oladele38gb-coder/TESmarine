@@ -12,6 +12,16 @@ type Props = {
   loading?: "lazy" | "eager";
 };
 
+/** Equal-area sizing, clamped to the slot, so wide and square marks carry the same visual weight. */
+export function fitArea(width: number, height: number, area: number, maxWidth: number, maxHeight: number) {
+  const ratio = width / height;
+  let w = Math.sqrt(area * ratio);
+  let h = w / ratio;
+  if (w > maxWidth) [w, h] = [maxWidth, maxWidth / ratio];
+  if (h > maxHeight) [w, h] = [maxHeight * ratio, maxHeight];
+  return { w: Math.round(w), h: Math.round(h) };
+}
+
 /**
  * A client's logo, or its name when no logo is on file. Logos are dark artwork
  * on transparent/white grounds, so callers place this on a white surface.
@@ -21,12 +31,7 @@ export function ClientLogo({ client, area = 9000, maxWidth = 220, maxHeight = 64
     return <span className={`font-display text-lg leading-tight font-medium text-ink ${className}`}>{client.name}</span>;
   }
 
-  // Equal-area sizing, then clamp to the slot.
-  const ratio = client.logo.width / client.logo.height;
-  let w = Math.sqrt(area * ratio);
-  let h = w / ratio;
-  if (w > maxWidth) [w, h] = [maxWidth, maxWidth / ratio];
-  if (h > maxHeight) [w, h] = [maxHeight * ratio, maxHeight];
+  const { w, h } = fitArea(client.logo.width, client.logo.height, area, maxWidth, maxHeight);
 
   return (
     <Image
@@ -35,7 +40,7 @@ export function ClientLogo({ client, area = 9000, maxWidth = 220, maxHeight = 64
       height={client.logo.height}
       alt={client.name}
       loading={loading}
-      style={{ width: Math.round(w), height: Math.round(h) }}
+      style={{ width: w, height: h }}
       className={`max-w-full object-contain ${className}`}
     />
   );

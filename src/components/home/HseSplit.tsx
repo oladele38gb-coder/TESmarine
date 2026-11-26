@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { certifications } from "@/content/site";
+import { hseStats } from "@/content/compliance";
 
 /** SLB-style split: copy left, full-bleed photo right. */
 export function HseSplit() {
@@ -14,18 +14,32 @@ export function HseSplit() {
           IRATA standards offshore, invest in Nigerian people and suppliers, and run our vessels to protect the waters
           we work in.
         </p>
-        <ol className="mt-8 flex flex-col gap-3.5">
-          {certifications.map((c, i) => (
-            <li key={c.name} className="flex items-baseline gap-3.5">
-              <span className="font-display text-orange" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span>
-                {c.name}: {c.detail}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <table className="mt-8 w-full max-w-[520px] border-collapse text-left">
+          <caption className="mb-3 text-left text-sm text-slate">
+            Our safety record, from TES&rsquo;s HSE statistics
+          </caption>
+          <thead>
+            <tr className="border-b border-line font-label text-[12px] tracking-[0.12em] text-slate uppercase">
+              <th scope="col" className="py-2 pr-4 font-bold">Year</th>
+              <th scope="col" className="py-2 pr-4 text-right font-bold">Man-hours</th>
+              <th scope="col" className="py-2 text-right font-bold">TRIR</th>
+            </tr>
+          </thead>
+          <tbody>
+            {hseStats.map((y) => (
+              <tr key={y.year} className="border-b border-line">
+                <th scope="row" className="py-3 pr-4 font-display text-lg font-medium">{y.year}</th>
+                <td className="py-3 pr-4 text-right font-display text-lg tabular-nums">
+                  {y.manHours.toLocaleString("en-GB")}
+                </td>
+                <td className="py-3 text-right font-display text-2xl font-medium text-indigo">{y.trir}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 max-w-[520px] text-sm text-slate">
+          TRIR: total recordable incident rate. Zero recordable incidents in each of the last three years.
+        </p>
         <div className="mt-10">
           <ButtonLink href="/hse" variant="navy">
             Our HSE commitment
