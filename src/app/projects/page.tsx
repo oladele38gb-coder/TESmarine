@@ -15,10 +15,10 @@ export default function Page() {
 
   return (
     <>
-      <section className="bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
+      <section className="texture-contours bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
         <div className="container-site">
           <p className="eyebrow mb-4 text-blue">Projects</p>
-          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">
+          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
             Selected projects since 2013
           </h1>
           <p className="mt-6 max-w-2xl text-slate">

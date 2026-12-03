@@ -21,10 +21,10 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 export default function Page() {
   return (
     <>
-      <section className="bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
+      <section className="texture-contours bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
         <div className="container-site">
           <p className="eyebrow mb-4 text-blue">HSE &amp; sustainability</p>
-          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">
+          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
             Safety is our watchword
           </h1>
           <p className="mt-6 max-w-2xl text-slate">{hsePolicy.statement}</p>
@@ -34,7 +34,7 @@ export default function Page() {
       {/* Safety record */}
       <section aria-labelledby="record-heading" className="py-12 md:py-20">
         <div className="container-site">
-          <h2 id="record-heading" className="mb-3 font-display text-[26px] font-light text-ink sm:text-4xl">
+          <h2 id="record-heading" className="mb-3 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
             Our safety record
           </h2>
           <p className="mb-10 max-w-2xl text-slate">
@@ -86,7 +86,7 @@ export default function Page() {
       <section aria-labelledby="policy-heading" className="grid grid-cols-1 border-y border-line lg:grid-cols-2">
         <div className="px-5 py-12 md:py-20 sm:px-10 lg:py-24 lg:pr-16 lg:pl-[max(40px,calc((100vw-1280px)/2+40px))]">
           <p className="eyebrow mb-4 text-blue">HSE policy</p>
-          <h2 id="policy-heading" className="font-display text-[26px] font-light text-ink sm:text-4xl">
+          <h2 id="policy-heading" className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
             What we commit to
           </h2>
           <h3 className="mt-8 mb-3 font-display text-lg font-medium text-ink">We ensure</h3>
@@ -128,7 +128,7 @@ export default function Page() {
       {/* Certifications */}
       <section aria-labelledby="certs-heading" className="bg-mist py-12 md:py-20">
         <div className="container-site">
-          <h2 id="certs-heading" className="mb-7 sm:mb-10 font-display text-[26px] font-light text-ink sm:text-4xl">
+          <h2 id="certs-heading" className="mb-7 sm:mb-10 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
             Certifications
           </h2>
           <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -142,7 +142,7 @@ export default function Page() {
             ))}
           </ul>
 
-          <h2 className="mt-20 mb-3 font-display text-[26px] font-light text-ink sm:text-4xl">
+          <h2 className="mt-20 mb-3 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
             Oil and gas service permits
           </h2>
           <p className="mb-10 max-w-2xl text-slate">

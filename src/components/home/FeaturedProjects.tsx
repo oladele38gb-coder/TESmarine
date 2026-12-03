@@ -6,7 +6,7 @@ import { featuredProjects, projects } from "@/content/projects";
 /** Client on the left, scope on the right (per the Notion brief). */
 export function FeaturedProjects() {
   return (
-    <section className="bg-mist py-16 md:py-28">
+    <section className="texture-contours bg-mist py-16 md:py-28">
       <div className="container-site">
         <SectionHeader
           eyebrow="Selected projects"

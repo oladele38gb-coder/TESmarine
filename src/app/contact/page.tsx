@@ -40,7 +40,7 @@ export default function Page() {
 
         <div className="px-5 py-12 md:py-16 sm:px-10 lg:px-14 lg:py-20 xl:px-20">
           <p className="eyebrow mb-4 text-blue">Contact</p>
-          <h1 className="font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">
+          <h1 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
             Tell us about your scope
           </h1>
           <p className="mt-5 max-w-xl text-slate">

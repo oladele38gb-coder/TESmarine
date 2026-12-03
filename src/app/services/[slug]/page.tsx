@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/home/CtaBand";
@@ -33,7 +34,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       {/* Intro: copy left, photo right */}
-      <section className="bg-mist">
+      <section className="texture-contours bg-mist">
         <div className="container-site grid grid-cols-1 items-center gap-7 py-8 sm:gap-10 md:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate">
@@ -43,7 +44,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <span aria-hidden="true"> / </span>
               <span aria-current="page">{service.title}</span>
             </nav>
-            <h1 className="font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">{service.title}</h1>
+            <h1 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">{service.title}</h1>
             <p className="mt-6 max-w-xl text-lg text-slate">{service.intro}</p>
             <div className="mt-10">
               <ButtonLink href={`/contact?service=${service.slug}`} className="w-full justify-center sm:w-auto">
@@ -51,16 +52,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </ButtonLink>
             </div>
           </div>
-          <div className="relative order-first aspect-[4/3] overflow-hidden lg:order-none lg:aspect-[5/4]">
-            <Image
-              src={service.image.src}
-              alt={service.image.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <PhotoFrame className="order-first mr-3 mb-3 sm:mr-6 sm:mb-6 lg:order-none">
+            <div className="tone relative aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
+              <Image
+                src={service.image.src}
+                alt={service.image.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </PhotoFrame>
         </div>
       </section>
 
@@ -68,7 +71,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="py-12 md:py-20">
         <div className="container-site grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-20">
           <div>
-            <h2 className="mb-8 font-display text-[26px] font-light text-ink sm:text-4xl">What we do</h2>
+            <h2 className="mb-8 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">What we do</h2>
             <ul className="grid grid-cols-1 gap-x-10 border-t border-line sm:grid-cols-2">
               {service.capabilities.map((c) => (
                 <li key={c} className="flex gap-3 border-b border-line py-4 text-ink">
@@ -115,7 +118,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <section aria-labelledby="fleet-heading" className="border-t border-line py-12 md:py-20">
           <div className="container-site">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-10 sm:gap-6">
-              <h2 id="fleet-heading" className="font-display text-[26px] font-light text-ink sm:text-4xl">
+              <h2 id="fleet-heading" className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
                 Our vessels
               </h2>
               <Link
@@ -155,7 +158,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <section aria-labelledby="projects-heading" className="bg-mist py-12 md:py-20">
           <div className="container-site">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-10 sm:gap-6">
-              <h2 id="projects-heading" className="font-display text-[26px] font-light text-ink sm:text-4xl">
+              <h2 id="projects-heading" className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
                 Where we’ve done it
               </h2>
               <Link

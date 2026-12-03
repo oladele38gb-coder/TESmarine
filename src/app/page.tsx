@@ -5,6 +5,7 @@ import { FleetTeaser } from "@/components/home/FleetTeaser";
 import { Hero } from "@/components/home/Hero";
 import { HseSplit } from "@/components/home/HseSplit";
 import { KeyFigures } from "@/components/home/KeyFigures";
+import { PhotoBand } from "@/components/home/PhotoBand";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { company } from "@/content/site";
 
@@ -36,6 +37,7 @@ export default function HomePage() {
       <KeyFigures />
       <ServicesGrid />
       <FeaturedProjects />
+      <PhotoBand />
       <FleetTeaser />
       <HseSplit />
       <ClientMarquee />

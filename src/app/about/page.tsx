@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ApproachDiagram } from "@/components/about/ApproachDiagram";
 import { CtaBand } from "@/components/home/CtaBand";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { approach, milestones, story, values } from "@/content/about";
 import { fleet } from "@/content/fleet";
 import { company } from "@/content/site";
@@ -32,10 +33,10 @@ export default function Page() {
   return (
     <>
       {/* Intro */}
-      <section className="bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
+      <section className="texture-contours bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
         <div className="container-site">
           <p className="eyebrow mb-4 text-blue">About us</p>
-          <h1 className="max-w-4xl font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">
+          <h1 className="max-w-4xl font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
             A Nigerian marine and offshore services company, built around its own fleet and its own people
           </h1>
         </div>
@@ -45,7 +46,7 @@ export default function Page() {
       <section className="py-12 md:py-20">
         <div className="container-site grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
           <div className="flex flex-col gap-4 text-base text-slate sm:gap-5 sm:text-lg">
-            <h2 className="font-display text-[26px] font-light text-ink sm:text-4xl">Our story</h2>
+            <h2 className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">Our story</h2>
             {story.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
@@ -53,15 +54,17 @@ export default function Page() {
               Part of the <strong className="font-medium text-ink">{company.group}</strong>.
             </p>
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
-            <Image
-              src="/images/work/installation-crew.jpg"
-              alt="TES crew on deck preparing for a dive beside a buoy"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <PhotoFrame className="mr-3 mb-3 sm:mr-6 sm:mb-6">
+            <div className="tone relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
+              <Image
+                src="/images/work/installation-crew.jpg"
+                alt="TES crew on deck preparing for a dive beside a buoy"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </PhotoFrame>
         </div>
       </section>
 
@@ -88,7 +91,7 @@ export default function Page() {
           </div>
           <div>
             <p className="eyebrow mb-4 text-blue">How we deliver</p>
-            <h2 id="approach-heading" className="font-display text-[26px] font-light text-ink sm:text-4xl">
+            <h2 id="approach-heading" className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
               Four things we control, so your scope stays on track
             </h2>
             <ol className="mt-10 flex flex-col">
@@ -111,7 +114,7 @@ export default function Page() {
       {/* Timeline */}
       <section aria-labelledby="timeline-heading" className="py-14 md:py-24">
         <div className="container-site">
-          <h2 id="timeline-heading" className="mb-8 sm:mb-12 font-display text-[26px] font-light text-ink sm:text-4xl">
+          <h2 id="timeline-heading" className="mb-8 sm:mb-12 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
             Milestones
           </h2>
           <ol className="relative border-l-2 border-line pl-8 sm:pl-12">
@@ -134,13 +137,16 @@ export default function Page() {
       </section>
 
       {/* Values */}
-      <section aria-labelledby="values-heading" className="bg-ink py-14 md:py-24 text-white">
+      <section aria-labelledby="values-heading" className="texture-rings bg-deep py-16 md:py-28 text-white">
         <div className="container-site">
           <p className="eyebrow mb-4 text-aqua">What we stand for</p>
-          <h2 id="values-heading" className="max-w-2xl font-display text-[26px] font-light sm:text-4xl">
-            Safety is our watchword
+          <h2
+            id="values-heading"
+            className="max-w-5xl font-display text-[44px] leading-[0.95] font-medium tracking-[-0.025em] sm:text-7xl lg:text-[112px]"
+          >
+            Safety is our <span className="text-aqua">watchword</span>
           </h2>
-          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
+          <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-20 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
             {values.map((v) => (
               <li key={v.title}>
                 <span aria-hidden="true" className="mb-4 block h-[3px] w-10 bg-orange" />

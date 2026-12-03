@@ -29,7 +29,7 @@ export default async function VesselPage({ params }: PageProps<"/fleet/[slug]">)
 
   return (
     <>
-      <section className="bg-mist">
+      <section className="texture-contours bg-mist">
         <div className="container-site grid grid-cols-1 items-center gap-7 py-8 sm:gap-10 md:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate">
@@ -80,7 +80,7 @@ export default async function VesselPage({ params }: PageProps<"/fleet/[slug]">)
 
       <section className="py-12 md:py-20">
         <div className="container-site">
-          <h2 className="mb-7 sm:mb-10 font-display text-[26px] font-light text-ink sm:text-4xl">Specifications</h2>
+          <h2 className="mb-7 sm:mb-10 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">Specifications</h2>
           <SpecTable groups={vessel.specs} />
           <p className="mt-10 text-sm text-slate">
             Figures from the vessel’s registry certificate and TES spec sheet. Confirm details for your scope with our

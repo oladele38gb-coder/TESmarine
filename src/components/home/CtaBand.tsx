@@ -3,10 +3,10 @@ import { company } from "@/content/site";
 
 export function CtaBand() {
   return (
-    <section className="bg-indigo py-16 md:py-26 text-white">
+    <section className="texture-rings bg-deep py-16 md:py-26 text-white">
       <div className="container-site flex flex-wrap items-center justify-between gap-8 md:gap-10">
         <div className="max-w-[680px]">
-          <h2 className="font-display text-[30px] leading-[1.1] font-light sm:text-5xl">
+          <h2 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-5xl">
             Have a project offshore? Let’s talk.
           </h2>
           <p className="mt-4 text-base text-[#DCEBF3] sm:text-lg">

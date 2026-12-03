@@ -34,10 +34,10 @@ function renderBlock(block: Block, i: number) {
 export function DocumentPage({ eyebrow, title, intro, meta, groups }: Props) {
   return (
     <>
-      <section className="bg-mist pt-14 md:pt-24 pb-14">
+      <section className="texture-contours bg-mist pt-14 md:pt-24 pb-14">
         <div className="container-site">
           <p className="eyebrow mb-4 text-blue">{eyebrow}</p>
-          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">{title}</h1>
+          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">{title}</h1>
           {intro && <div className="mt-6 max-w-2xl text-slate">{intro}</div>}
           {meta && <p className="mt-4 text-sm text-slate">{meta}</p>}
         </div>
@@ -101,7 +101,7 @@ export function DocumentPage({ eyebrow, title, intro, meta, groups }: Props) {
           {groups.map((g, gi) => (
             <div key={gi} className={gi > 0 ? "mt-12 border-t border-line pt-12 md:mt-16 md:pt-16" : undefined}>
               {g.heading && (
-                <h2 className="mb-7 sm:mb-10 font-display text-[26px] font-light text-ink sm:text-4xl">{g.heading}</h2>
+                <h2 className="mb-7 sm:mb-10 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">{g.heading}</h2>
               )}
               {g.sections.map((s, si) => {
                 // With a group heading, sections nest one level below it.

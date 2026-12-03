@@ -24,7 +24,7 @@ export function Hero() {
         <p className="eyebrow mb-4 text-[11px] text-aqua sm:mb-6 sm:text-[13px]">
           Time charter · Diving support · Technical support
         </p>
-        <h1 className="max-w-[820px] lg:max-w-[700px] font-display text-[34px] leading-[1.08] font-light tracking-[-0.01em] text-white sm:text-[56px] lg:text-[68px]">
+        <h1 className="max-w-[820px] lg:max-w-[700px] font-display text-[34px] leading-[1.08] font-medium tracking-[-0.015em] text-white sm:text-[56px] lg:text-[68px]">
           Vessels, divers and rope access crews for Nigeria’s offshore energy sector
         </h1>
         <p className="mt-5 max-w-[600px] lg:max-w-[520px] text-base text-[#DCEBF3] sm:mt-7 sm:text-[19px]">

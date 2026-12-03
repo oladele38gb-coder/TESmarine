@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FleetToScale } from "@/components/fleet/FleetToScale";
 import { CtaBand } from "@/components/home/CtaBand";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { fleet } from "@/content/fleet";
 
 export const metadata: Metadata = {
@@ -13,10 +15,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
+      <section className="texture-contours bg-mist pt-14 md:pt-24 pb-12 md:pb-16">
         <div className="container-site">
           <p className="eyebrow mb-4 text-blue">Fleet</p>
-          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-light text-ink sm:text-5xl">
+          <h1 className="max-w-3xl font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
             Owned, crewed and ready to charter
           </h1>
           <p className="mt-6 max-w-2xl text-slate">
@@ -26,19 +28,37 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="pt-12 md:pt-16 pb-16 md:pb-28">
+      <section aria-labelledby="scale-heading" className="texture-rings bg-deep py-14 md:py-20">
+        <div className="container-site">
+          <p className="eyebrow mb-4 text-aqua">Side by side</p>
+          <h2
+            id="scale-heading"
+            className="mb-10 font-display text-[26px] font-medium tracking-[-0.015em] text-white sm:mb-14 sm:text-4xl"
+          >
+            The fleet, to scale
+          </h2>
+          <FleetToScale />
+        </div>
+      </section>
+
+      <section className="pt-14 md:pt-24 pb-16 md:pb-28">
         <div className="container-site flex flex-col gap-20">
           {fleet.map((v, i) => (
             <article key={v.slug} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className={`relative aspect-[4/3] overflow-hidden ${i % 2 ? "lg:order-2" : ""}`}>
-                <Image
-                  src={v.image.src}
-                  alt={v.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <PhotoFrame
+                side={i % 2 ? "left" : "right"}
+                className={`mb-3 sm:mb-6 ${i % 2 ? "ml-3 sm:ml-6 lg:order-2" : "mr-3 sm:mr-6"}`}
+              >
+                <div className="group relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={v.image.src}
+                    alt={v.image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </PhotoFrame>
               <div>
                 <p className="eyebrow mb-3 text-blue">{v.type}</p>
                 <h2 className="font-display text-4xl font-medium tracking-[0.02em] text-ink uppercase">{v.name}</h2>

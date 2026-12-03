@@ -66,6 +66,60 @@
     }
   }
 
+  /* Deep-sea navy: replaces flat ink/indigo on dark sections. White text passes 4.5:1 across the whole range. */
+  .bg-deep {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(ellipse 55% 70% at 100% 0%, rgba(72, 142, 211, 0.32), transparent 70%),
+      linear-gradient(160deg, #14183f 0%, #1c2160 55%, #2a2f86 100%);
+  }
+
+  /*
+   * Background textures, drawn as a masked ::before so they take a colour and sit behind the content.
+   * Contours (seabed lines) for light sections; rings (sonar, echoing the logo's arcs) for dark ones.
+   */
+  .texture-contours,
+  .texture-rings {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .texture-contours::before,
+  .texture-rings::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .texture-contours::before {
+    background-color: var(--color-sky);
+    opacity: 0.12;
+    mask: url(/textures/contours.svg) center / cover no-repeat;
+  }
+  .texture-rings::before {
+    background-color: #fff;
+    opacity: 0.07;
+    mask: url(/textures/rings.svg) right -260px center / auto 170% no-repeat;
+  }
+
+  /* Navy-to-sky colour wash on secondary photos: unifies mismatched shots and softens low resolution. */
+  .tone {
+    isolation: isolate;
+  }
+  .tone img {
+    filter: saturate(0.85) contrast(1.05);
+  }
+  .tone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, #14183f 0%, #3473c2 100%);
+    mix-blend-mode: color;
+    opacity: 0.28;
+  }
+
   .eyebrow {
     font-family: var(--font-label);
     font-weight: 700;
