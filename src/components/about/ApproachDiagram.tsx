@@ -1,12 +1,32 @@
+"use client";
+
+import { m, type Variants } from "motion/react";
+import { easeOut } from "@/components/motion/ease";
+
 /**
  * Isometric stack of four layers, one per item in the "How we deliver" list (Subsea 7 style 3D diagram).
- * Pure SVG, no animation, so it respects reduced motion by default. Decorative: the list beside it carries the meaning.
+ * When scrolled into view the layers drop onto the stack one by one, bottom first (under reduced motion they only
+ * fade). Decorative: the list beside it carries the meaning.
  */
+const stack: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.18, delayChildren: 0.1 } },
+};
+const slab: Variants = {
+  hidden: { opacity: 0, y: -36 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easeOut } },
+};
+
 const layers = [
   { label: "Fleet", top: "#488ED3", side: "#3473C2", front: "#2B5FA3" },
   { label: "People", top: "#BEE6F1", side: "#9CCFE0", front: "#7FB9CF" },
   { label: "Systems", top: "#373C99", side: "#2C3080", front: "#222668" },
-  { label: "Nigerian content", top: "#F47C20", side: "#D96A15", front: "#B9590F" },
+  {
+    label: "Nigerian content",
+    top: "#F47C20",
+    side: "#D96A15",
+    front: "#B9590F",
+  },
 ];
 
 const W = 360; // diamond width
@@ -20,7 +40,15 @@ export function ApproachDiagram() {
   const height = H + layers.length * step + 20;
 
   return (
-    <svg viewBox={`0 0 520 ${height}`} className="h-auto w-full" aria-hidden="true">
+    <m.svg
+      viewBox={`0 0 520 ${height}`}
+      className="h-auto w-full"
+      aria-hidden="true"
+      variants={stack}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+    >
       {/* Draw bottom layer first so upper layers overlap it. */}
       {layers
         .map((l, i) => ({ ...l, i }))
@@ -31,12 +59,19 @@ export function ApproachDiagram() {
           const left = `${cx - W / 2},${y + H / 2} ${cx},${y + H} ${cx},${y + H + T} ${cx - W / 2},${y + H / 2 + T}`;
           const right = `${cx},${y + H} ${cx + W / 2},${y + H / 2} ${cx + W / 2},${y + H / 2 + T} ${cx},${y + H + T}`;
           return (
-            <g key={label}>
+            <m.g key={label} variants={slab}>
               <polygon points={left} fill={front} />
               <polygon points={right} fill={side} />
               <polygon points={topFace} fill={top} stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1" />
               {/* Leader line and label to the right */}
-              <line x1={cx + W / 2} y1={y + H / 2 + T / 2} x2={cx + W / 2 + 22} y2={y + H / 2 + T / 2} stroke="#14183F" strokeWidth="1" />
+              <line
+                x1={cx + W / 2}
+                y1={y + H / 2 + T / 2}
+                x2={cx + W / 2 + 22}
+                y2={y + H / 2 + T / 2}
+                stroke="#14183F"
+                strokeWidth="1"
+              />
               <text
                 x={cx + W / 2 + 26}
                 y={y + H / 2 + T / 2 + 4}
@@ -48,9 +83,9 @@ export function ApproachDiagram() {
               >
                 {String(i + 1).padStart(2, "0")}
               </text>
-            </g>
+            </m.g>
           );
         })}
-    </svg>
+    </m.svg>
   );
 }

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export default function Page() {
       <section className="pt-14 md:pt-24 pb-16 md:pb-28">
         <div className="container-site flex flex-col gap-20">
           {fleet.map((v, i) => (
-            <article key={v.slug} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal key={v.slug} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <PhotoFrame
                 side={i % 2 ? "left" : "right"}
                 className={`mb-3 sm:mb-6 ${i % 2 ? "ml-3 sm:ml-6 lg:order-2" : "mr-3 sm:mr-6"}`}
@@ -75,10 +76,11 @@ export default function Page() {
                   href={`/fleet/${v.slug}`}
                   className="mt-8 inline-flex min-h-11 items-center font-display text-sm font-medium tracking-[0.06em] text-blue uppercase no-underline hover:text-indigo"
                 >
-                  Full specifications<span className="sr-only"> for {v.name}</span> →
+                  Full specifications
+                  <span className="sr-only"> for {v.name}</span> →
                 </Link>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>

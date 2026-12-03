@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ApproachDiagram } from "@/components/about/ApproachDiagram";
 import { CtaBand } from "@/components/home/CtaBand";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
+import { TimelineRail } from "@/components/motion/TimelineRail";
+import { CountUp } from "@/components/motion/CountUp";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { approach, milestones, story, values } from "@/content/about";
 import { fleet } from "@/content/fleet";
 import { company } from "@/content/site";
@@ -17,16 +20,25 @@ export const metadata: Metadata = {
 export default function Page() {
   // Different facts from the homepage strip, all read from the vessel spec sheets in fleet.ts.
   const spec = (label: string) =>
-    fleet.map((v) => ({ v, value: v.specs.flatMap((g) => g.rows).find((r) => r.label === label)?.value ?? "" }));
+    fleet.map((v) => ({
+      v,
+      value: v.specs.flatMap((g) => g.rows).find((r) => r.label === label)?.value ?? "",
+    }));
   const firstNumber = (s: string) => parseFloat(s.match(/\d+(\.\d+)?/)?.[0] ?? "0");
   const berths = spec("Accommodation").reduce((sum, { value }) => sum + firstNumber(value), 0);
   const deckArea = spec("Clear deck area").reduce((sum, { value }) => sum + firstNumber(value), 0);
   const crane = spec("Deck crane").reduce((best, c) => (firstNumber(c.value) > firstNumber(best.value) ? c : best));
 
   const figures = [
-    { value: String(berths), label: `Berths offshore across our ${fleet.length} vessels` },
+    {
+      value: String(berths),
+      label: `Berths offshore across our ${fleet.length} vessels`,
+    },
     { value: `${deckArea} m²`, label: "Clear working deck across the fleet" },
-    { value: `${firstNumber(crane.value)} t`, label: `Largest deck crane, on ${crane.v.name}` },
+    {
+      value: `${firstNumber(crane.value)} t`,
+      label: `Largest deck crane, on ${crane.v.name}`,
+    },
     { value: "5 t", label: "Diver launch and recovery system on every vessel" },
   ];
 
@@ -45,7 +57,7 @@ export default function Page() {
       {/* Story: copy + photo */}
       <section className="py-12 md:py-20">
         <div className="container-site grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
-          <div className="flex flex-col gap-4 text-base text-slate sm:gap-5 sm:text-lg">
+          <Reveal className="flex flex-col gap-4 text-base text-slate sm:gap-5 sm:text-lg">
             <h2 className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">Our story</h2>
             {story.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
@@ -53,7 +65,7 @@ export default function Page() {
             <p className="text-base">
               Part of the <strong className="font-medium text-ink">{company.group}</strong>.
             </p>
-          </div>
+          </Reveal>
           <PhotoFrame className="mr-3 mb-3 sm:mr-6 sm:mb-6">
             <div className="tone relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
               <Image
@@ -77,7 +89,9 @@ export default function Page() {
               className="flex flex-col-reverse border-line px-3 py-6 odd:border-r sm:py-10 lg:border-r lg:px-8 lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0"
             >
               <dt className="mt-2 text-sm text-slate">{f.label}</dt>
-              <dd className="font-display text-[30px] font-light text-indigo sm:text-5xl">{f.value}</dd>
+              <dd className="font-display text-[30px] font-light text-indigo sm:text-5xl">
+                <CountUp value={f.value} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -91,12 +105,18 @@ export default function Page() {
           </div>
           <div>
             <p className="eyebrow mb-4 text-blue">How we deliver</p>
-            <h2 id="approach-heading" className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
+            <h2
+              id="approach-heading"
+              className="font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl"
+            >
               Four things we control, so your scope stays on track
             </h2>
-            <ol className="mt-10 flex flex-col">
+            <RevealGroup as="ol" className="mt-10 flex flex-col">
               {approach.map((a, i) => (
-                <li key={a.title} className="flex gap-4 border-t border-line py-5 last:border-b sm:gap-5 sm:py-6">
+                <RevealItem
+                  key={a.title}
+                  className="flex gap-4 border-t border-line py-5 last:border-b sm:gap-5 sm:py-6"
+                >
                   <span className="font-label text-[13px] font-bold tracking-[0.1em] text-orange">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -104,9 +124,9 @@ export default function Page() {
                     <h3 className="font-display text-xl font-medium text-ink">{a.title}</h3>
                     <p className="mt-1.5 text-slate">{a.body}</p>
                   </div>
-                </li>
+                </RevealItem>
               ))}
-            </ol>
+            </RevealGroup>
           </div>
         </div>
       </section>
@@ -114,25 +134,30 @@ export default function Page() {
       {/* Timeline */}
       <section aria-labelledby="timeline-heading" className="py-14 md:py-24">
         <div className="container-site">
-          <h2 id="timeline-heading" className="mb-8 sm:mb-12 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl">
+          <h2
+            id="timeline-heading"
+            className="mb-8 sm:mb-12 font-display text-[26px] font-medium tracking-[-0.015em] text-ink sm:text-4xl"
+          >
             Milestones
           </h2>
-          <ol className="relative border-l-2 border-line pl-8 sm:pl-12">
-            {milestones.map((m) => (
-              <li key={m.year} className="relative pb-8 last:pb-0 sm:pb-12">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 -left-[41px] size-4 rounded-full border-4 border-white bg-orange ring-2 ring-line sm:-left-[57px]"
-                />
-                <h3 className="font-display text-2xl font-light text-indigo sm:text-3xl">{m.year}</h3>
-                <ul className="mt-3 flex max-w-3xl flex-col gap-2 text-ink">
-                  {m.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <TimelineRail>
+            <ol className="relative border-l-2 border-transparent pl-8 sm:pl-12">
+              {milestones.map((m) => (
+                <li key={m.year} className="relative pb-8 last:pb-0 sm:pb-12">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2 -left-[41px] size-4 rounded-full border-4 border-white bg-orange ring-2 ring-line sm:-left-[57px]"
+                  />
+                  <h3 className="font-display text-2xl font-light text-indigo sm:text-3xl">{m.year}</h3>
+                  <ul className="mt-3 flex max-w-3xl flex-col gap-2 text-ink">
+                    {m.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </TimelineRail>
         </div>
       </section>
 
@@ -146,15 +171,15 @@ export default function Page() {
           >
             Safety is our <span className="text-aqua">watchword</span>
           </h2>
-          <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-20 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
+          <RevealGroup className="mt-12 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-20 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3">
             {values.map((v) => (
-              <li key={v.title}>
+              <RevealItem key={v.title}>
                 <span aria-hidden="true" className="mb-4 block h-[3px] w-10 bg-orange" />
                 <h3 className="font-display text-xl font-medium">{v.title}</h3>
                 <p className="mt-2 text-[#DCEBF3]">{v.body}</p>
-              </li>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
           <p className="mt-12 text-sm text-[#DCEBF3]">
             From our HSE policy.{" "}
             <Link href="/hse" className="text-aqua underline hover:text-white">

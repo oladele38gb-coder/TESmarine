@@ -22,6 +22,16 @@
   --font-label: "Aleo", Georgia, serif; /* brand guide label face */
 
   --animate-marquee: marquee 45s linear infinite;
+  --animate-kenburns: kenburns 24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.1);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
 
   @keyframes marquee {
     to {
@@ -118,6 +128,26 @@
     background: linear-gradient(160deg, #14183f 0%, #3473c2 100%);
     mix-blend-mode: color;
     opacity: 0.28;
+  }
+
+  /* Line drawings tracing in (see components/motion/DrawOnView). Shapes opt in with pathLength="1". */
+  .draw-ready [pathLength],
+  .draw-in [pathLength] {
+    stroke-dasharray: 1;
+  }
+  .draw-ready [pathLength] {
+    stroke-dashoffset: 1;
+  }
+  .draw-in [pathLength] {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0s);
+  }
+  /* Details that aren't traced (windows, waterline) fade in once the outline is mostly drawn. */
+  .draw-ready :is(rect, line, path):not([pathLength]) {
+    opacity: 0;
+  }
+  .draw-in :is(rect, line, path):not([pathLength]) {
+    transition: opacity 0.8s ease calc(var(--draw-delay, 0s) + 1s);
   }
 
   .eyebrow {

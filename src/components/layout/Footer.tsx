@@ -106,8 +106,7 @@ export function Footer() {
           <h2 id="footer-certs" className="mb-5 font-display text-sm font-medium tracking-widest uppercase">
             Certified &amp; licensed
           </h2>
-          {/* Equal-area sizing so the round seals don't outweigh the wordmarks. Greyscale only on devices that can
-              hover, where hovering shows full colour; touch screens always see the logos in colour. */}
+          {/* Equal-area sizing so the round seals don't outweigh the wordmarks. Shown in full colour. */}
           <ul className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-8">
             {certificationLogos.map((c) => {
               const { w, h } = fitArea(c.width, c.height, 4200, 120, 68);
@@ -120,7 +119,7 @@ export function Footer() {
                       width={c.width}
                       height={c.height}
                       style={{ width: w, height: h }}
-                      className="object-contain transition-[filter,opacity] duration-200 [@media(hover:hover)]:opacity-75 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-hover:grayscale-0 motion-reduce:transition-none"
+                      className="object-contain"
                     />
                   </span>
                   <span className="text-xs font-medium tracking-wide text-slate">{c.label}</span>

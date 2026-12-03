@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import { type ReactNode, useState } from "react";
+import { easeOut } from "@/components/motion/ease";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import type { Project, ServiceLine } from "@/content/projects";
 
@@ -72,12 +74,22 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
       </p>
 
       {shown.length > 0 ? (
+        // Cards that stay slide to their new places; cards that leave fade and shrink slightly; new ones fade in.
         <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {shown.map((p) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} />
-            </li>
-          ))}
+          <AnimatePresence initial={false} mode="popLayout">
+            {shown.map((p) => (
+              <m.li
+                key={p.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.35, ease: easeOut }}
+              >
+                <ProjectCard project={p} />
+              </m.li>
+            ))}
+          </AnimatePresence>
         </ul>
       ) : (
         <div className="border border-line bg-white p-10 text-center">

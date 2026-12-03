@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/motion/CountUp";
 import { keyFigures } from "@/content/site";
 
 export function KeyFigures() {
@@ -12,7 +13,7 @@ export function KeyFigures() {
             >
               <dt className="mt-2 text-[13px] leading-snug text-slate sm:mt-3 sm:text-[15px]">{fig.label}</dt>
               <dd className="font-display text-[34px] leading-none sm:text-[56px] font-light text-indigo">
-                {fig.value}
+                <CountUp value={fig.value} />
               </dd>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/home/CtaBand";
 import { ServiceCard } from "@/components/services/ServiceCard";
@@ -25,13 +26,13 @@ export default function Page() {
 
       <section className="pt-12 md:pt-16 pb-12 md:pb-20">
         <div className="container-site">
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
-              <li key={s.slug}>
+              <RevealItem key={s.slug}>
                 <ServiceCard service={s} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-              </li>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
           <p className="mx-auto mt-14 max-w-2xl text-center font-display text-xl text-ink">{servicesCommitment}</p>
           <ul className="mt-8 flex flex-wrap justify-center gap-2" aria-label="Certifications and permits">
             {certifications.map((c) => (

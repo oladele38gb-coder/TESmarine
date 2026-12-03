@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DrawOnView } from "@/components/motion/DrawOnView";
 import { fleet, type Vessel } from "@/content/fleet";
 
 /**
@@ -13,7 +14,15 @@ const num = (s: string) => parseFloat(s.match(/\d+(\.\d+)?/)?.[0] ?? "0");
 
 const S = 10; // px per metre in the SVG's own units
 
-function Profile({ length, decks, crane }: { length: number; decks: number; crane: "knuckle" | "telescopic" | "fixed" }) {
+function Profile({
+  length,
+  decks,
+  crane,
+}: {
+  length: number;
+  decks: number;
+  crane: "knuckle" | "telescopic" | "fixed";
+}) {
   const L = length * S;
   const hull = 4.2 * S; // freeboard + hull depth shown
   const deck = 2.6 * S; // one superstructure deck
@@ -66,29 +75,51 @@ function Profile({ length, decks, crane }: { length: number; decks: number; cran
     >
       {/* waterline */}
       <line x1={-20} x2={L + pad * 2 + 20} y1={wl} y2={wl} strokeDasharray="6 5" className="text-sky" />
-      <path d={hullPath} className="fill-white/5" />
+      <path d={hullPath} pathLength={1} className="fill-white/5" />
       {/* rubbing strake */}
-      <line x1={pad} x2={pad + L * 0.9} y1={deckY + 0.9 * S} y2={deckY + 0.9 * S} strokeOpacity={0.5} />
+      <line x1={pad} x2={pad + L * 0.9} y1={deckY + 0.9 * S} y2={deckY + 0.9 * S} strokeOpacity={0.5} pathLength={1} />
       {levels.map((l, i) => (
         <g key={i}>
-          <rect x={l.x} y={l.y} width={l.w} height={deck} />
+          <rect x={l.x} y={l.y} width={l.w} height={deck} pathLength={1} />
           {Array.from({ length: Math.floor(l.w / (2.2 * S)) }, (_, k) => (
-            <rect key={k} x={l.x + 1 * S + k * 2.2 * S} y={l.y + 0.8 * S} width={1.1 * S} height={0.8 * S} strokeOpacity={0.6} />
+            <rect
+              key={k}
+              x={l.x + 1 * S + k * 2.2 * S}
+              y={l.y + 0.8 * S}
+              width={1.1 * S}
+              height={0.8 * S}
+              strokeOpacity={0.6}
+            />
           ))}
         </g>
       ))}
       {/* wheelhouse with wraparound windows */}
-      <rect x={bridgeX} y={bridgeY} width={bridgeW} height={2.4 * S} />
-      <line x1={bridgeX + 0.5 * S} x2={bridgeX + bridgeW - 0.5 * S} y1={bridgeY + 0.9 * S} y2={bridgeY + 0.9 * S} strokeWidth={4} strokeOpacity={0.55} />
+      <rect x={bridgeX} y={bridgeY} width={bridgeW} height={2.4 * S} pathLength={1} />
+      <line
+        x1={bridgeX + 0.5 * S}
+        x2={bridgeX + bridgeW - 0.5 * S}
+        y1={bridgeY + 0.9 * S}
+        y2={bridgeY + 0.9 * S}
+        strokeWidth={4}
+        strokeOpacity={0.55}
+        pathLength={1}
+      />
       {/* mast */}
-      <path d={`M ${bridgeX + bridgeW * 0.6} ${bridgeY} L ${bridgeX + bridgeW * 0.6} ${bridgeY - 3 * S} M ${bridgeX + bridgeW * 0.6 - 1.2 * S} ${bridgeY - 2 * S} L ${bridgeX + bridgeW * 0.6 + 1.2 * S} ${bridgeY - 2 * S}`} />
+      <path
+        d={`M ${bridgeX + bridgeW * 0.6} ${bridgeY} L ${bridgeX + bridgeW * 0.6} ${bridgeY - 3 * S} M ${bridgeX + bridgeW * 0.6 - 1.2 * S} ${bridgeY - 2 * S} L ${bridgeX + bridgeW * 0.6 + 1.2 * S} ${bridgeY - 2 * S}`}
+        pathLength={1}
+      />
       {/* deck crane: pedestal and boom */}
-      <path d={`M ${craneX} ${deckY} L ${craneX} ${deckY - 3 * S}`} strokeWidth={2.4} />
-      <path d={boom} strokeWidth={2} className="text-orange" />
+      <path d={`M ${craneX} ${deckY} L ${craneX} ${deckY - 3 * S}`} strokeWidth={2.4} pathLength={1} />
+      <path d={boom} strokeWidth={2} className="text-aqua" pathLength={1} />
       {/* stern LARS A-frame */}
-      <path d={`M ${pad + 0.6 * S} ${deckY} L ${pad + 1.6 * S} ${deckY - 4 * S} L ${pad + 2.8 * S} ${deckY}`} strokeWidth={1.8} />
+      <path
+        d={`M ${pad + 0.6 * S} ${deckY} L ${pad + 1.6 * S} ${deckY - 4 * S} L ${pad + 2.8 * S} ${deckY}`}
+        strokeWidth={1.8}
+        pathLength={1}
+      />
       {/* bulwark along the open deck */}
-      <line x1={pad} x2={pad + supFrom} y1={deckY - 1 * S} y2={deckY - 1 * S} strokeOpacity={0.45} />
+      <line x1={pad} x2={pad + supFrom} y1={deckY - 1 * S} y2={deckY - 1 * S} strokeOpacity={0.45} pathLength={1} />
     </svg>
   );
 }
@@ -112,9 +143,11 @@ export function FleetToScale({ compact = false }: { compact?: boolean }) {
     return (
       <div className="text-white lg:self-center">
         <ul className="flex items-end justify-between">
-          {vessels.map(({ v, length }) => (
+          {vessels.map(({ v, length }, i) => (
             <li key={v.slug} style={{ width: `${(length / total) * 90}%` }}>
-              <Profile length={length} {...(shapes[v.slug] ?? { decks: 2, crane: "fixed" })} />
+              <DrawOnView delay={i * 0.25}>
+                <Profile length={length} {...(shapes[v.slug] ?? { decks: 2, crane: "fixed" })} />
+              </DrawOnView>
             </li>
           ))}
         </ul>
@@ -152,9 +185,11 @@ export function FleetToScale({ compact = false }: { compact?: boolean }) {
                 {length} m · {fact(v, "Accommodation")}
               </p>
             </div>
-            <div style={{ width: `${(length / ruler) * 100}%` }}>
-              <Profile length={length} {...(shapes[v.slug] ?? { decks: 2, crane: "fixed" })} />
-            </div>
+            <DrawOnView className="block" delay={0.1}>
+              <div style={{ width: `${(length / ruler) * 100}%` }}>
+                <Profile length={length} {...(shapes[v.slug] ?? { decks: 2, crane: "fixed" })} />
+              </div>
+            </DrawOnView>
           </li>
         ))}
       </ul>

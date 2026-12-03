@@ -1,3 +1,4 @@
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ClientLogo } from "@/components/ui/ClientLogo";
 import { clientByName } from "@/content/clients";
@@ -13,11 +14,11 @@ export function FeaturedProjects() {
           title="Proven on Nigeria’s busiest offshore fields"
           link={{ label: `All ${projects.length} projects`, href: "/projects" }}
         />
-        <ul className="flex flex-col gap-3 sm:gap-4">
+        <RevealGroup className="flex flex-col gap-3 sm:gap-4">
           {featuredProjects.map((p) => {
             const client = clientByName(p.client);
             return (
-              <li key={p.slug}>
+              <RevealItem key={p.slug}>
                 <article className="grid grid-cols-1 border border-line bg-white md:grid-cols-[300px_minmax(0,1fr)]">
                   <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 md:flex-col md:items-start md:justify-center md:gap-1.5 md:border-r md:border-b-0 md:p-8">
                     {client?.logo ? (
@@ -39,10 +40,10 @@ export function FeaturedProjects() {
                     </span>
                   </div>
                 </article>
-              </li>
+              </RevealItem>
             );
           })}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );

@@ -14,6 +14,8 @@ Rebuild of https://www.tesmarine.com.ng from scratch. The old site is reference 
 
 - Next.js 16 (App Router, Turbopack, `cacheComponents` on), React 19, TypeScript
 - Tailwind CSS v4: tokens live in `src/app/globals.css` under `@theme`, there is no `tailwind.config`
+- Motion: `motion` (Framer Motion) v12, lazy-loaded via `src/components/motion/MotionProvider.tsx` (LazyMotion strict, so use `m.*`, not `motion.*`; `reducedMotion="user"`). Reusable pieces in `src/components/motion/`: Reveal/RevealGroup/RevealItem, CountUp, Parallax, GrowBar, DrawOnView (SVG shapes opt in with `pathLength={1}`), TimelineRail. Keep pages as server components and wrap only the animated bits. No bounce, no scroll-jacking, hero headline never starts invisible.
+- Decorative system (globals.css): `.bg-deep` navy gradient, `.texture-contours` / `.texture-rings` masked SVG textures (`public/textures/`), `.tone` photo wash, `PhotoFrame` offset sky block.
 - Fonts self-hosted via `@fontsource` (imported in `src/app/layout.tsx`), so builds never call Google Fonts
 - Next 16 specifics: `params` is a Promise (`await params`); use the global `PageProps<"/route">` / `LayoutProps<"/">` types; `next/image` only allows quality 75 unless `images.qualities` is set
 

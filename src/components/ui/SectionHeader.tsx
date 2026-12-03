@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import Link from "next/link";
 
 type Props = {
@@ -8,10 +9,12 @@ type Props = {
 
 export function SectionHeader({ eyebrow, title, link }: Props) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-12 sm:gap-8">
+    <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-12 sm:gap-8">
       <div className="max-w-[640px]">
         <p className="eyebrow mb-4 text-blue">{eyebrow}</p>
-        <h2 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">{title}</h2>
+        <h2 className="font-display text-[30px] leading-[1.1] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
+          {title}
+        </h2>
       </div>
       {link && (
         <Link
@@ -21,6 +24,6 @@ export function SectionHeader({ eyebrow, title, link }: Props) {
           {link.label} →
         </Link>
       )}
-    </div>
+    </Reveal>
   );
 }

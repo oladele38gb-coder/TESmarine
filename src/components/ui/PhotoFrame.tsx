@@ -19,10 +19,6 @@ export function PhotoFrame({ children, side = "right", className = "" }: Props) 
   return (
     <div className={`relative isolate ${className}`}>
       <span aria-hidden="true" className={`absolute inset-0 -z-10 bg-sky ${offset}`} />
-      <span
-        aria-hidden="true"
-        className={`absolute -z-10 size-3 bg-orange sm:size-4 ${side === "right" ? "-right-6 -bottom-6 sm:-right-10 sm:-bottom-10" : "-bottom-6 -left-6 sm:-bottom-10 sm:-left-10"} hidden sm:block`}
-      />
       {children}
     </div>
   );

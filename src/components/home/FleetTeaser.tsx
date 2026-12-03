@@ -1,3 +1,4 @@
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import Image from "next/image";
 import Link from "next/link";
 import { FleetToScale } from "@/components/fleet/FleetToScale";
@@ -15,7 +16,7 @@ export function FleetTeaser() {
         />
 
         <div className="texture-rings bg-deep mb-10 grid grid-cols-1 gap-8 px-5 py-8 sm:mb-14 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16 lg:px-14 lg:py-14">
-          <div className="text-white lg:self-center">
+          <Reveal className="text-white lg:self-center">
             <p className="eyebrow mb-3 text-aqua">Side by side</p>
             <p className="font-display text-[26px] leading-[1.1] font-medium tracking-[-0.015em] sm:text-4xl">
               Three vessels, to scale
@@ -24,15 +25,15 @@ export function FleetTeaser() {
               From 34 m TES Grace, drawing 2.3 m at most, to 49.5 m TES Crystal with its 15.4 t crane. Every vessel
               carries four-point mooring and a 5 t diver launch and recovery system.
             </p>
-          </div>
+          </Reveal>
           <FleetToScale compact />
         </div>
 
-        <ul className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pt-2 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:grid-cols-3 md:gap-6">
+        <RevealGroup className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pt-2 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:grid-cols-3 md:gap-6">
           {fleet.map((v) => {
             const loa = v.keyFacts.find((f) => f.label === "Length overall")?.value;
             return (
-              <li key={v.slug} className="w-[84%] shrink-0 snap-start md:w-auto">
+              <RevealItem key={v.slug} className="w-[84%] shrink-0 snap-start md:w-auto">
                 <Link
                   href={`/fleet/${v.slug}`}
                   className="group block h-full bg-white text-ink no-underline shadow-[0_1px_0_var(--color-line)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(20,24,63,0.16)] focus-visible:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -65,10 +66,10 @@ export function FleetTeaser() {
                     />
                   </div>
                 </Link>
-              </li>
+              </RevealItem>
             );
           })}
-        </ul>
+        </RevealGroup>
       </div>
     </section>
   );
