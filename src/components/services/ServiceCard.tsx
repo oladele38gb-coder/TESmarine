@@ -22,6 +22,16 @@ export function ServiceCard({ service: s, sizes }: { service: Service; sizes: st
           sizes={sizes}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.06] motion-reduce:transition-none"
         />
+        {s.hoverImage && (
+          // Second photo crossfades in on hover or keyboard focus; touch devices keep the first.
+          <Image
+            src={s.hoverImage.src}
+            alt=""
+            fill
+            sizes={sizes}
+            className="object-cover opacity-0 transition-[opacity,scale] duration-700 group-hover:scale-[1.06] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+          />
+        )}
       </span>
       <span
         aria-hidden="true"

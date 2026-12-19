@@ -15,8 +15,10 @@ export type Service = {
   /** Certification names (compliance.ts `name`) relevant to this service. */
   credentials: string[];
   showFleet?: boolean;
-  /** Stand-in photos until TES supplies one per service. */
+  /** Photos from TES (Dec 2026) for procurement, construction and consultancy; the rest are still stand-ins. */
   image: { src: string; alt: string };
+  /** Optional second photo that fades in over the card on hover or keyboard focus. */
+  hoverImage?: { src: string; alt: string };
 };
 
 /** Lead line from TES's services template. */
@@ -71,6 +73,10 @@ export const services: Service[] = [
     credentials: ["ISO 9001:2015", "NCDMB Marine Vessel Certificate"],
     showFleet: true,
     image: { src: "/images/work/dive-control.jpg", alt: "Dive supervisor at the dive control panel" },
+    hoverImage: {
+      src: "/images/work/rope-access-jetty.jpg",
+      alt: "TES technician on ropes beneath a jetty above open water",
+    },
   },
   {
     slug: "offshore-construction",
@@ -78,7 +84,7 @@ export const services: Service[] = [
     summary:
       "Offshore construction and installation by certified professionals, from pipeline lay support to FlexSteel installation and pre-commissioning.",
     intro:
-      "We execute offshore construction and installation work to a high standard of quality assurance and compliance. Recent work includes engineering and installation of two 6\" FlexSteel pipelines for Antan Producing, and diving support for pipeline installation for West African Ventures and Westfield Subsea.",
+      'We execute offshore construction and installation work to a high standard of quality assurance and compliance. Recent work includes engineering and installation of two 6" FlexSteel pipelines for Antan Producing, and diving support for pipeline installation for West African Ventures and Westfield Subsea.',
     capabilities: [
       "Oil and gas pipeline laying, fabrication and construction",
       "FlexSteel pipeline engineering and installation",
@@ -90,7 +96,10 @@ export const services: Service[] = [
     projectLines: ["Installation support"],
     permitCategories: ["Offshore pipeline laying", "Major construction services", "Pipeline and cable laying"],
     credentials: ["ISO 9001:2015"],
-    image: { src: "/images/work/installation-crew.jpg", alt: "Crew on deck preparing for an installation dive" },
+    image: {
+      src: "/images/work/offshore-installation.jpg",
+      alt: "Pipe coils and buoyancy bags on deck beside a production platform at dusk",
+    },
   },
   {
     slug: "rope-access",
@@ -127,13 +136,12 @@ export const services: Service[] = [
     projectLines: [],
     permitCategories: [],
     credentials: ["ISO 9001:2015"],
-    image: { src: "/images/work/umbilicals.jpg", alt: "Diving umbilicals coiled and stowed on deck" },
+    image: { src: "/images/work/mooring-chain.jpg", alt: "TES technician inspecting a mooring chain above the water" },
   },
   {
     slug: "consultancy",
     title: "Consultancy",
-    summary:
-      "Technical guidance and practical solutions that improve project execution and operational efficiency.",
+    summary: "Technical guidance and practical solutions that improve project execution and operational efficiency.",
     intro:
       "Our engineers and specialists give technical guidance on offshore and marine projects, and we supply qualified Nigerian professionals to support operators’ and contractors’ teams.",
     capabilities: [
@@ -144,7 +152,10 @@ export const services: Service[] = [
     projectLines: [],
     permitCategories: ["Technical consultancy", "Consultancy (Major category)"],
     credentials: ["ISO 9001:2015"],
-    image: { src: "/images/work/dive-station.jpg", alt: "TES dive station set up on deck" },
+    image: {
+      src: "/images/work/consultancy-planning.jpg",
+      alt: "TES team reviewing a mooring layout on a laptop on board",
+    },
   },
 ];
 
