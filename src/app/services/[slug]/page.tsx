@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </div>
           </div>
           <PhotoFrame className="order-first mr-3 mb-3 sm:mr-6 sm:mb-6 lg:order-none">
-            <div className="tone relative aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
+            <div className="relative aspect-[4/3] overflow-hidden lg:aspect-[5/4]">
               <Image
                 src={service.image.src}
                 alt={service.image.alt}

@@ -72,11 +72,11 @@ export const services: Service[] = [
     permitCategories: ["Underwater inspection & services"],
     credentials: ["ISO 9001:2015", "NCDMB Marine Vessel Certificate"],
     showFleet: true,
-    image: { src: "/images/work/dive-control.jpg", alt: "Dive supervisor at the dive control panel" },
-    hoverImage: {
+    image: {
       src: "/images/work/rope-access-jetty.jpg",
       alt: "TES technician on ropes beneath a jetty above open water",
     },
+    hoverImage: { src: "/images/work/dive-control.jpg", alt: "Dive supervisor at the dive control panel" },
   },
   {
     slug: "offshore-construction",

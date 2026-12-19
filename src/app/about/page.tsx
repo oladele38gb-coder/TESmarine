@@ -67,7 +67,7 @@ export default function Page() {
             </p>
           </Reveal>
           <PhotoFrame className="mr-3 mb-3 sm:mr-6 sm:mb-6">
-            <div className="tone relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/5]">
               <Image
                 src="/images/work/installation-crew.jpg"
                 alt="TES crew on deck preparing for a dive beside a buoy"

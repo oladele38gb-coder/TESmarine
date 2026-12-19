@@ -12,7 +12,7 @@ export function PhotoBand() {
       aria-label="Our people and equipment"
       className="relative flex min-h-[420px] items-end overflow-hidden bg-ink sm:min-h-[520px] lg:min-h-[640px]"
     >
-      <Parallax className="tone absolute inset-0" amount={12}>
+      <Parallax className="absolute inset-0" amount={12}>
         <Image
           src="/images/work/dive-station.jpg"
           alt="TES dive station rigged on deck, ready for diving operations"

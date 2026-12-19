@@ -58,7 +58,7 @@ export function HseSplit() {
       </div>
       {/* On desktop the photo hangs into the clients section below, with the logo's sky square on its corner. */}
       <div className="relative z-10 min-h-[260px] sm:min-h-[420px] lg:-mb-16 lg:min-h-[600px]">
-        <div className="tone absolute inset-0">
+        <div className="absolute inset-0">
           <Image
             src="/images/work/rescue-boat.jpg"
             alt="Rescue boat being lowered from a TES vessel"

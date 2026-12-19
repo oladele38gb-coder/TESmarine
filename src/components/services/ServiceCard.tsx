@@ -14,7 +14,7 @@ export function ServiceCard({ service: s, sizes }: { service: Service; sizes: st
       href={`/services/${s.slug}`}
       className="group relative block h-[340px] overflow-hidden rounded-[2px] text-white no-underline shadow-[0_2px_8px_rgba(20,24,63,0.08)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(20,24,63,0.28)] focus-visible:-translate-y-1.5 sm:h-[420px] lg:h-[500px] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <span className="tone absolute inset-0 block">
+      <span className="absolute inset-0 block">
         <Image
           src={s.image.src}
           alt={s.image.alt}

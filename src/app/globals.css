@@ -113,23 +113,6 @@
     mask: url(/textures/rings.svg) right -260px center / auto 170% no-repeat;
   }
 
-  /* Navy-to-sky colour wash on secondary photos: unifies mismatched shots and softens low resolution. */
-  .tone {
-    isolation: isolate;
-  }
-  .tone img {
-    filter: saturate(0.85) contrast(1.05);
-  }
-  .tone::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(160deg, #14183f 0%, #3473c2 100%);
-    mix-blend-mode: color;
-    opacity: 0.28;
-  }
-
   /* Line drawings tracing in (see components/motion/DrawOnView). Shapes opt in with pathLength="1". */
   .draw-ready [pathLength],
   .draw-in [pathLength] {
